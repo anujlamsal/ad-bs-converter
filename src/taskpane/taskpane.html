@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AD - BS Converter (CA Edition)</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    :root {
+      --accent: #0f6cbd;
+      --accent-hover: #115ea3;
+      --bg: #ffffff;
+      --surface: #f5f7fa;
+      --border: #d8dee6;
+      --text: #1b222c;
+      --muted: #5a6577;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0c36d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", -apple-system, sans-serif;
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .badge {
+      font-size: 10.5px;
+      color: var(--accent);
+      background: #eaf3fc;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .preview-card strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #fff;
+      color: var(--text);
+    }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      background: #fcfcfd;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text);
+      user-select: none;
+    }
+    .options-body {
+      margin-top: 8px;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .check:last-child { margin-bottom: 0; }
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      transition: background 0.12s ease;
+    }
+    button:hover:not(:disabled) { background: var(--accent-hover); }
+    button.secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+    button.secondary:hover:not(:disabled) { background: #f0f6fc; }
+    button.ghost {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+      font-size: 11.5px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    #status {
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+    .tip {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>AD ↔ BS Converter</h1>
+    <span class="badge">2000–2090 BS</span>
+  </div>
+
+  <div class="preview-card" id="preview">
+    <strong>Preview:</strong> Select a cell to preview conversion.
+  </div>
+
+  <div class="grid-2">
+    <div class="field">
+      <label for="inputFormat">Input Format</label>
+      <select id="inputFormat">
+        <option value="AUTO" selected>Auto</option>
+        <option value="YMD">YYYY-MM-DD</option>
+        <option value="DMY">DD/MM/YYYY</option>
+        <option value="MDY">MM/DD/YYYY</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="outputFormat">Output Format</label>
+      <select id="outputFormat">
+        <option value="ISO" selected>YYYY-MM-DD</option>
+        <option value="SLASH">YYYY/MM/DD</option>
+        <option value="DMY">DD/MM/YYYY</option>
+        <option value="NAME">D Month YYYY</option>
+        <option value="DEVANAGARI">Devanagari (२०८३-०९-१६)</option>
+      </select>
+    </div>
+  </div>
+
+  <details open>
+    <summary>Ledger &amp; Safety Options</summary>
+    <div class="options-body">
+      <label class="check"><input type="checkbox" id="writeAdjacent" checked /> Write to adjacent column</label>
+      <label class="check"><input type="checkbox" id="addHeaders" checked /> Auto-add column headers if blank</label>
+      <label class="check"><input type="checkbox" id="skipHeaders" checked /> Skip text header rows automatically</label>
+      <label class="check"><input type="checkbox" id="clampUsedRange" checked /> Clamp full-column selections to used range</label>
+      <label class="check"><input type="checkbox" id="includeFy" /> Add Fiscal Year (FY) column</label>
+      <label class="check"><input type="checkbox" id="includeQuarter" /> Add Quarter (Q1–Q4) column</label>
+      <label class="check"><input type="checkbox" id="highlightErrors" checked /> Highlight skipped / out-of-range cells</label>
+    </div>
+  </details>
+
+  <div class="actions">
+    <button id="adToBsBtn" type="button">AD → BS</button>
+    <button id="bsToAdBtn" class="secondary" type="button">BS → AD</button>
+  </div>
+
+  <button id="undoBtn" class="ghost" type="button" disabled>Undo Last Conversion</button>
+
+  <div id="status">Ready.</div>
+
+  <p class="tip">
+    Tip: Enter BS dates as text (e.g. <code>'2083-09-16</code>) so Excel doesn't coerce them into serial dates.
+  </p>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>
